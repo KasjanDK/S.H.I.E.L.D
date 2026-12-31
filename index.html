@@ -13,7 +13,8 @@
 <body>
 <main>
 <header>
-<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width="1" fill="none"/><path fill="currentColor" d="M13 28 39 42 44 28 58 24 65 32 57 32 60 42 87 28 81 51 65 59 79 68 72 77 50 62 28 77 21 68 35 59 19 51zM34 79l16-13 16 13-16 9z"/></svg>
+<!-- S.H.I.E.L.D. emblem artwork reference: https://vectorified.com/agents-of-shield-logo-vector -->
+<img class="seal" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACAAQMAAAD58POIAAAABlBMVEUAAADr8vZyhFKYAAAAAnRSTlMA/1uRIrUAAAPRSURBVHjavZXBauRGEIZLdLASMO4cvbC4X8FLLg4E975BXsGQg68GXxwYprXMwZcQ5+hDYF5FZmDnEtAryBgy1za69EBv/3FVSbL9Ahk81szHSPVXV9VfRP/ny7Tvv9dAfAdCb/DuB5HI9m+AI58pvwHJAtE2b0IAgHm9x9YM+psZ/OIY5I8zuAJaA9TT92rDqiw2k1pzCw6AOD31yIkEl6enfgySR12mp57JHVThzxE8lTHD7RhkO2bhnlW8uRuPok4at3ZjOJMvNKof06zK6Rh1PrdjjVom4P+Qy6f5qNxXufyW5nN5kst2LkA98OOrbj46sxewnotWiTLjBEuCouzAm4bIoCdql1cMlnXLxY1U9Z6lHmYuogUX1LPUj9kmIluIbHL3RPQh8ZHq2/7DyqMvCnwR8FMMaLj6hFL/y6n0AS35QhVgGFz2AT2FQgYwA+fWekQKIItSMehaj0wAOeSKs+tWDuUFNB75876har2yQAU0AalPLVXr+hb4AjwAsc8CNsAjwP/joiVzXj8CA7AFNnFxQebcRoyv23QuIIURWAYHCzeB4kaQvYLssjtlUNwIvAIPqyAFBofJl1pB9EVB3ih4XBf3I4P9o4JNV+w9g6FXsNopCLuoQuphBJ0qK3YPBWtVll1m8H1cBlWWfAn2nn6IC6iyFODtPX2IvwOiLAKdgGtgJUMI7ARcyhkDbcAg4FeUC9HlsRfgkEVZvUYW4LFnZcV2KBI2YEiede0wKsUuOyC5YQZdsSx0P4M1K4shz8Czsh5lAiVwsVuUMJ5YeekF+fPFHjP4BnBLBayL1mX/0kGhkEc3ggHZ+PzZYafA7ZDMOvUOw1jbDqnu9tFin89P6eDcrRHtbog1ctaG8ejtsEsG5UbAUUDrnrtcAWfLCzLuO27atC4V8NeC25Kb1mfH3dwKWLHQ4lmqdPLdSlo9cLP30vwPMgxA4/DAYPuApHVxeGA3uOyRjFTOYjXIzCGqn9ZYsYFcx9BrsQ1kKj9F32o7VMV+lcn2jTZMpZN9nJ2CTNn9re5A0mOFbsQdjpYHpG1Jp/5MHIYmQEs2lNo3pJ3cqAeZdVspaKvMDlbdzcDsxcG2vVHQ12q5T3EaoNELr9MEnLr0z2W6xauPH2MKG9TpD0Oj80LlTMCBazVbk68mX9cjrFM/On8aT/25nXcD9yn5p2baSJxeQ7id1kmQew1ORnAybaCzyb2tLE7Eq8m9ZYvVeJz9vJdH4nZeljfjZM+b8ERLuXjdv7JNv7wu6Sqy0vrNHl9K87/ZyGz1Jr0BFYjCu83Pc6uf/gPTsY438UmNGAAAAABJRU5ErkJggg==" alt="S.H.I.E.L.D. eagle emblem">
 <h1>S.H.I.E.L.D.</h1>
 <p>Strategic Homeland Intervention, Enforcement and Logistics Division</p>
 </header>
@@ -24,11 +25,18 @@
 <section class="panel" id="record" hidden><div class="status"><span class="dot"></span>ACCESS GRANTED</div><h2>Agent Dossier</h2><div id="dossier-content" class="dossier"></div><button class="signout" id="logout">Terminate Session</button></section>
 <p class="foot">PERSONNEL ACCESS TERMINAL<br>UNOFFICIAL FAN EXPERIENCE</p>
 </main>
-<!-- EDIT YOUR INFO PAGES HERE. Each code is a 3-digit string; copy this template and change data-code, data-agent-id, title and body to add another dossier. The ID and code must both match. Example: data-code="123" data-agent-id="SHD-08-XX-1234". -->
+<!-- EDIT YOUR INFO PAGES HERE. Every template is a separate agent record, and the exact ID AND that agent's associated three-digit code are required together. To add another agent, copy the whole template below, give it a unique data-agent-id and its own data-code, then customize the text. IDs are case-insensitive; PINs are exactly 3 digits, including leading zeroes. Never put private information in this public repo. -->
 <template class="agent-page" data-code="808" data-agent-id="SHD-08-AT-2716">
 <h3>CLASS 8 PERSONNEL FILE</h3><dl><div><dt>Agent ID</dt><dd>SHD-08-AT-2716</dd></div><div><dt>Clearance</dt><dd>CLASS 8</dd></div><div><dt>Designation</dt><dd>FIELD AGENT</dd></div><div><dt>Status</dt><dd>ACTIVE</dd></div></dl>
 <h3>Agent Information</h3><p>[Add your information here.]</p>
 </template>
+<!-- EXAMPLE: Copy this block outside this HTML comment to create another agent. Change both data-code and data-agent-id, and edit the dossier.
+<template class="agent-page" data-code="123" data-agent-id="SHD-08-XX-1234">
+  <h3>CLASS 8 PERSONNEL FILE</h3>
+  <dl><div><dt>Agent ID</dt><dd>SHD-08-XX-1234</dd></div><div><dt>Clearance</dt><dd>CLASS 8</dd></div><div><dt>Designation</dt><dd>FIELD AGENT</dd></div><div><dt>Status</dt><dd>ACTIVE</dd></div></dl>
+  <h3>Agent Information</h3><p>[Add this agent's information here.]</p>
+</template>
+END EXAMPLE -->
 <script>
 const digits=Array.from(document.querySelectorAll('.digit')),form=document.getElementById('gate'),id=document.getElementById('agent-id'),message=document.getElementById('message'),login=document.getElementById('login'),record=document.getElementById('record'),content=document.getElementById('dossier-content');
 const templates=Array.from(document.querySelectorAll('template.agent-page'));
