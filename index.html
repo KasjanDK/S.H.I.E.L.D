@@ -20,18 +20,18 @@
 </header>
 <section class="panel" id="login"><h2>Restricted Access</h2><form id="gate" novalidate>
 <div class="idgroup"><label class="fieldlabel" for="agent-id">Agent ID</label><input class="agentid" id="agent-id" placeholder="Enter ID number" autocomplete="off" spellcheck="false" required></div>
-<label class="fieldlabel" id="pin-label">Access code</label><div class="code" role="group" aria-labelledby="pin-label"><input class="digit" aria-label="Code digit 1" inputmode="numeric" maxlength="1" type="password" autocomplete="off"><input class="digit" aria-label="Code digit 2" inputmode="numeric" maxlength="1" type="password" autocomplete="off"><input class="digit" aria-label="Code digit 3" inputmode="numeric" maxlength="1" type="password" autocomplete="off"></div>
+<label class="fieldlabel" id="pin-label">Access code (1–3 digits per box)</label><div class="code" role="group" aria-labelledby="pin-label"><input class="digit" aria-label="Code number 1" inputmode="numeric" maxlength="3" type="password" autocomplete="off"><input class="digit" aria-label="Code number 2" inputmode="numeric" maxlength="3" type="password" autocomplete="off"><input class="digit" aria-label="Code number 3" inputmode="numeric" maxlength="3" type="password" autocomplete="off"></div>
 <button type="submit">Authenticate</button><p class="message" id="message" role="alert"></p></form></section>
 <section class="panel" id="record" hidden><div class="status"><span class="dot"></span>ACCESS GRANTED</div><h2>Agent Dossier</h2><div id="dossier-content" class="dossier"></div><button class="signout" id="logout">Terminate Session</button></section>
 <p class="foot">PERSONNEL ACCESS TERMINAL<br>UNOFFICIAL FAN EXPERIENCE</p>
 </main>
-<!-- EDIT YOUR INFO PAGES HERE. Every template is a separate agent record, and the exact ID AND that agent's associated three-digit code are required together. To add another agent, copy the whole template below, give it a unique data-agent-id and its own data-code, then customize the text. IDs are case-insensitive; PINs are exactly 3 digits, including leading zeroes. Never put private information in this public repo. -->
-<template class="agent-page" data-code="808" data-agent-id="SHD-08-AT-2716">
+<!-- EDIT YOUR INFO PAGES HERE. Every template is a separate agent record, and the exact ID AND that agent's associated three-number access code are required together. To add another agent, copy the whole template below, give it a unique data-agent-id and its own data-code, then customize the text. IDs are case-insensitive; Codes consist of three groups of 1–3 digits separated by hyphens, e.g. 9-12-17. Leading zeroes are significant. Never put private information in this public repo. -->
+<template class="agent-page" data-code="9-12-17" data-agent-id="SHD-08-AT-2716">
 <h3>CLASS 8 PERSONNEL FILE</h3><dl><div><dt>Agent ID</dt><dd>SHD-08-AT-2716</dd></div><div><dt>Clearance</dt><dd>CLASS 8</dd></div><div><dt>Designation</dt><dd>FIELD AGENT</dd></div><div><dt>Status</dt><dd>ACTIVE</dd></div></dl>
 <h3>Agent Information</h3><p>[Add your information here.]</p>
 </template>
 <!-- EXAMPLE: Copy this block outside this HTML comment to create another agent. Change both data-code and data-agent-id, and edit the dossier.
-<template class="agent-page" data-code="123" data-agent-id="SHD-08-XX-1234">
+<template class="agent-page" data-code="125-42-906" data-agent-id="SHD-08-XX-1234">
   <h3>CLASS 8 PERSONNEL FILE</h3>
   <dl><div><dt>Agent ID</dt><dd>SHD-08-XX-1234</dd></div><div><dt>Clearance</dt><dd>CLASS 8</dd></div><div><dt>Designation</dt><dd>FIELD AGENT</dd></div><div><dt>Status</dt><dd>ACTIVE</dd></div></dl>
   <h3>Agent Information</h3><p>[Add this agent's information here.]</p>
@@ -40,8 +40,8 @@ END EXAMPLE -->
 <script>
 const digits=Array.from(document.querySelectorAll('.digit')),form=document.getElementById('gate'),id=document.getElementById('agent-id'),message=document.getElementById('message'),login=document.getElementById('login'),record=document.getElementById('record'),content=document.getElementById('dossier-content');
 const templates=Array.from(document.querySelectorAll('template.agent-page'));
-digits.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9]/g,'').slice(-1);if(el.value&&i<2)digits[i+1].focus()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i>0){digits[i-1].focus();digits[i-1].value=''}if(e.key==='ArrowLeft'&&i>0)digits[i-1].focus();if(e.key==='ArrowRight'&&i<2)digits[i+1].focus()});el.addEventListener('paste',e=>{const values=e.clipboardData.getData('text').replace(/[^0-9]/g,'').slice(0,3-i);if(values){e.preventDefault();[...values].forEach((v,j)=>digits[i+j].value=v);digits[Math.min(i+values.length,2)].focus()}})});
-form.addEventListener('submit',e=>{e.preventDefault();const code=digits.map(el=>el.value).join('');const agent=id.value.trim().toUpperCase();const match=templates.find(t=>t.dataset.code===code&&t.dataset.agentId.toUpperCase()===agent);if(!match){message.textContent='ACCESS DENIED — CHECK AGENT ID AND CODE';digits.forEach(el=>el.value='');digits[0].focus();return}message.textContent='';content.replaceChildren(match.content.cloneNode(true));login.hidden=true;record.hidden=false;document.getElementById('logout').focus()});
+digits.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9]/g,'').slice(0,3);if(el.value.length===3&&i<2)digits[i+1].focus()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i>0){digits[i-1].focus()}});el.addEventListener('paste',e=>{const pasted=e.clipboardData.getData('text').trim();const parts=pasted.split(/[\s,\-]+/);if(parts.length>1&&parts.length<=3-i&&parts.every(x=>/^[0-9]{1,3}$/.test(x))){e.preventDefault();parts.forEach((v,j)=>digits[i+j].value=v);digits[Math.min(i+parts.length,2)].focus()}})});
+form.addEventListener('submit',e=>{e.preventDefault();const code=digits.map(el=>el.value).join('-');const agent=id.value.trim().toUpperCase();const match=/^[0-9]{1,3}-[0-9]{1,3}-[0-9]{1,3}$/.test(code) ? templates.find(t=>t.dataset.code===code&&t.dataset.agentId.toUpperCase()===agent) : null;if(!match){message.textContent='ACCESS DENIED — CHECK AGENT ID AND CODE';digits.forEach(el=>el.value='');digits[0].focus();return}message.textContent='';content.replaceChildren(match.content.cloneNode(true));login.hidden=true;record.hidden=false;document.getElementById('logout').focus()});
 document.getElementById('logout').addEventListener('click',()=>{record.hidden=true;login.hidden=false;content.replaceChildren();form.reset();message.textContent='';id.focus()});
 </script>
 </body>
